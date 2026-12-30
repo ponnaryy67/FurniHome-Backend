@@ -14,7 +14,7 @@ return new class extends Migration
         });
 
         // បញ្ចូលឈ្មោះឱ្យទិន្នន័យចាស់
-        DB::statement('UPDATE wishlists JOIN products ON products.id = wishlists.product_id SET wishlists.product_name = products.name');
+        DB::statement('UPDATE wishlists SET product_name = (SELECT name FROM products WHERE products.id = wishlists.product_id)');
     }
 
     public function down(): void
